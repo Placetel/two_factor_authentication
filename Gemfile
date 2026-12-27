@@ -25,6 +25,7 @@ group :test, :development do
 end
 
 group :test do
+  gem 'ostruct' # the test app's SMSProvider; no longer a default gem in Ruby 4
   gem 'rack_session_access'
   gem 'ammeter'
 end
