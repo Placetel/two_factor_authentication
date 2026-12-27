@@ -76,6 +76,16 @@ feature "User of two factor authentication" do
       expect(page).to have_content("Param B is param b")
     end
 
+    ['*/*', 'text/plain', 'application/xml', 'text/javascript'].each do |accept|
+      scenario "gets no page for Accept: #{accept} before the code is entered" do
+        page.driver.header('Accept', accept)
+        visit dashboard_path
+
+        expect(page.status_code).to eq(401)
+        expect(page.body).to_not include("Your Personal Dashboard")
+      end
+    end
+
     scenario "is locked out after max failed attempts" do
       visit user_two_factor_authentication_path
 
